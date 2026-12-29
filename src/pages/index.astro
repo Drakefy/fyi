@@ -1,0 +1,99 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-only
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteSidebar from "../components/SiteSidebar.astro";
+import { AUTHOR, SITE_DESCRIPTION } from "../config";
+import {
+  formatDate,
+  getAllCategories,
+  getPostUrl,
+  getPublishedPosts,
+  slugifyCategory,
+} from "../utils/posts";
+
+const posts = await getPublishedPosts();
+const categories = getAllCategories(posts);
+---
+
+<BaseLayout description={SITE_DESCRIPTION}>
+  <div class="post-shell site-track">
+    <div class="post-main-col">
+      <section class="bio-card" aria-label="About">
+        <img
+          class="bio-avatar"
+          src={AUTHOR.avatar.src}
+          alt={AUTHOR.name}
+          width="60"
+          height="60"
+          loading="eager"
+          decoding="async"
+        />
+        <div>
+          <p class="bio-name">{AUTHOR.name}</p>
+          <p class="bio-text">{AUTHOR.bio}</p>
+        </div>
+      </section>
+
+      <SiteSidebar
+        variant="mobile"
+        categories={categories}
+        totalPosts={posts.length}
+        activeSlug="home"
+      />
+
+      <div class="section-bar">
+        <h1 class="section-label">Articles ({posts.length})</h1>
+      </div>
+
+      <section class="article-list" aria-label="Article list">
+        {
+          posts.map((post) => {
+            const url = getPostUrl(post);
+            return (
+              <article class="article-card">
+                <h2 class="article-card-title">
+                  <a href={url}>{post.data.title}</a>
+                </h2>
+                {post.data.description && (
+                  <p class="article-card-desc">{post.data.description}</p>
+                )}
+                <div class="article-card-meta">
+                  <div class="meta-dates">
+                    <time datetime={post.data.date.toISOString()}>
+                      {formatDate(post.data.date)}
+                    </time>
+                    {post.data.date_modified && (
+                      <span class="updated-badge">
+                        Updated{" "}
+                        <time datetime={post.data.date_modified.toISOString()}>
+                          {formatDate(post.data.date_modified)}
+                        </time>
+                      </span>
+                    )}
+                  </div>
+                  <div class="pill-list">
+                    {post.data.categories.map((cat) => (
+                      <a
+                        class="pill"
+                        href={`/categories/${slugifyCategory(cat)}/`}
+                      >
+                        {cat}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </section>
+
+      <SiteSidebar
+        variant="desktop"
+        categories={categories}
+        totalPosts={posts.length}
+        activeSlug="home"
+      />
+    </div>
+  </div>
+</BaseLayout>

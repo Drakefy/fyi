@@ -1,0 +1,118 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-only
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteSidebar from "../../components/SiteSidebar.astro";
+import {
+  formatDate,
+  getAllCategories,
+  getPostUrl,
+  getPublishedPosts,
+  slugifyCategory,
+  type PostEntry,
+} from "../../utils/posts";
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  const categories = getAllCategories(posts);
+  return categories.map((cat) => ({
+    params: { category: cat.slug },
+    props: {
+      categoryName: cat.name,
+      categorySlug: cat.slug,
+      allCategories: categories,
+      totalPosts: posts.length,
+      posts: posts.filter((p) =>
+        p.data.categories.some((c) => slugifyCategory(c) === cat.slug)
+      ),
+    },
+  }));
+}
+
+interface Props {
+  categoryName: string;
+  categorySlug: string;
+  allCategories: { name: string; slug: string; count: number }[];
+  totalPosts: number;
+  posts: PostEntry[];
+}
+
+const { categoryName, categorySlug, allCategories, totalPosts, posts } =
+  Astro.props;
+---
+
+<BaseLayout
+  title={`Category: ${categoryName}`}
+  description={`Articles in ${categoryName}.`}
+>
+  <div class="post-shell site-track">
+    <div class="post-main-col">
+      <div class="page-title-block">
+        <h1 style={`--title-ch: ${categoryName.length};`}>{categoryName}</h1>
+        <p>
+          {posts.length} {posts.length === 1 ? "article" : "articles"} ·{" "}
+          <a href="/categories/">All categories</a>
+        </p>
+      </div>
+
+      <SiteSidebar
+        variant="mobile"
+        categories={allCategories}
+        totalPosts={totalPosts}
+        activeSlug={categorySlug}
+      />
+
+      <section class="article-list">
+        {
+          posts.map((post) => {
+            const url = getPostUrl(post);
+            return (
+              <article class="article-card">
+                <h2 class="article-card-title">
+                  <a href={url}>{post.data.title}</a>
+                </h2>
+                {post.data.description && (
+                  <p class="article-card-desc">{post.data.description}</p>
+                )}
+                <div class="article-card-meta">
+                  <div class="meta-dates">
+                    <time datetime={post.data.date.toISOString()}>
+                      {formatDate(post.data.date)}
+                    </time>
+                    {post.data.date_modified && (
+                      <span class="updated-badge">
+                        Updated{" "}
+                        <time datetime={post.data.date_modified.toISOString()}>
+                          {formatDate(post.data.date_modified)}
+                        </time>
+                      </span>
+                    )}
+                  </div>
+                  <div class="pill-list">
+                    {post.data.categories.map((cat) => (
+                      <a
+                        class:list={[
+                          "pill",
+                          { "pill--active": slugifyCategory(cat) === categorySlug },
+                        ]}
+                        href={`/categories/${slugifyCategory(cat)}/`}
+                      >
+                        {cat}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </section>
+
+      <SiteSidebar
+        variant="desktop"
+        categories={allCategories}
+        totalPosts={totalPosts}
+        activeSlug={categorySlug}
+      />
+    </div>
+  </div>
+</BaseLayout>

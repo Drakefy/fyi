@@ -1,4 +1,6 @@
-_site/
-.sass-cache/
-.jekyll-cache/
-.jekyll-metadata
+drafts/
+dist/
+.astro/
+node_modules/
+.env
+.env.*

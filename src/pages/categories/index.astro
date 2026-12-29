@@ -1,0 +1,51 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-only
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteSidebar from "../../components/SiteSidebar.astro";
+import { getAllCategories, getPublishedPosts } from "../../utils/posts";
+
+const posts = await getPublishedPosts();
+const categories = getAllCategories(posts);
+---
+
+<BaseLayout title="Categories" description="Browse articles by category.">
+  <div class="post-shell site-track">
+    <div class="post-main-col">
+      <div class="page-title-block">
+        <h1 style="--title-ch: 10;">Categories</h1>
+        <p>
+          {categories.length}{" "}
+          {categories.length === 1 ? "category" : "categories"} across{" "}
+          {posts.length} articles.
+        </p>
+      </div>
+
+      <SiteSidebar
+        variant="mobile"
+        categories={categories}
+        totalPosts={posts.length}
+        activeSlug="categories"
+      />
+
+      <div class="article-list">
+        {
+          categories.map((cat) => (
+            <a class="article-card" href={`/categories/${cat.slug}/`}>
+              <h2 class="article-card-title">{cat.name}</h2>
+              <p class="article-card-desc">
+                {cat.count} {cat.count === 1 ? "article" : "articles"}
+              </p>
+            </a>
+          ))
+        }
+      </div>
+
+      <SiteSidebar
+        variant="desktop"
+        categories={categories}
+        totalPosts={posts.length}
+        activeSlug="categories"
+      />
+    </div>
+  </div>
+</BaseLayout>

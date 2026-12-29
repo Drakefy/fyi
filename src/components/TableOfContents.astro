@@ -1,0 +1,59 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-only
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+  headings: MarkdownHeading[];
+  variant: "mobile" | "desktop";
+}
+
+const { headings, variant } = Astro.props;
+const filtered = headings.filter((h) => h.depth >= 1 && h.depth <= 3);
+const minDepth = filtered.length
+  ? Math.min(...filtered.map((h) => h.depth))
+  : 2;
+
+function levelClass(depth: number): string {
+  const rel = Math.max(1, Math.min(3, depth - minDepth + 1));
+  return `toc-item toc-item--d${rel}`;
+}
+---
+
+{
+  filtered.length > 0 &&
+    (variant === "mobile" ? (
+      <div class="toc-inline-wrap">
+        <div class="toc-inline-inner">
+          <nav class="toc-mobile" aria-label="Table of contents">
+            <p class="toc-heading">On this page</p>
+            <ul class="toc-list">
+              {filtered.map((h) => (
+                <li class={levelClass(h.depth)}>
+                  <a href={`#${h.slug}`} data-toc-slug={h.slug}>
+                    {h.text.replace(/#$/, "").trim()}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </div>
+    ) : (
+      <div class="toc-desktop-rail">
+        <aside class="toc-desktop" aria-label="Table of contents">
+          <p class="toc-heading">On this page</p>
+          <nav>
+            <ul class="toc-list">
+              {filtered.map((h) => (
+                <li class={levelClass(h.depth)}>
+                  <a href={`#${h.slug}`} data-toc-slug={h.slug}>
+                    {h.text.replace(/#$/, "").trim()}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </aside>
+      </div>
+    ))
+}

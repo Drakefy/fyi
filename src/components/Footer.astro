@@ -1,0 +1,36 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-only
+import {
+  CODE_LICENSE,
+  CODE_LICENSE_URL,
+  DISCORD,
+  GITHUB_REPO,
+  SITE_LICENSE,
+  SITE_LICENSE_URL,
+  SITE_TITLE,
+} from "../config";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="site-track">
+    <div class="footer-inner">
+      <span>
+        &copy; 2024 - {year} {SITE_TITLE} · Posts under{" "}
+        <a href={SITE_LICENSE_URL} target="_blank" rel="noopener noreferrer">{SITE_LICENSE}</a>{" "}
+        · Code under{" "}
+        <a href={CODE_LICENSE_URL} target="_blank" rel="noopener noreferrer">{CODE_LICENSE}</a>
+      </span>
+      <div class="footer-links">
+        <a href={DISCORD.url} target="_blank" rel="noopener noreferrer">
+          Discord
+        </a>
+        <a href="/feed.xml">RSS</a>
+        <a href={GITHUB_REPO} target="_blank" rel="noopener noreferrer">
+          Suggest changes on GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

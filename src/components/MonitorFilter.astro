@@ -1,0 +1,113 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-only
+---
+
+<section
+  id="monitor-filter"
+  class="monitor-filter"
+  aria-label="Filter monitors"
+  hidden
+>
+  <div class="mf-row">
+    <div class="mf-search-wrap">
+      <label class="sr-only" for="mf-search">Search monitors</label>
+      <input
+        id="mf-search"
+        class="mf-search"
+        type="search"
+        placeholder="Search monitors… (/)"
+        autocomplete="off"
+      />
+      <button
+        id="mf-search-clear"
+        class="mf-search-clear"
+        type="button"
+        aria-label="Clear search"
+        hidden
+      >
+        &times;
+      </button>
+    </div>
+
+    <div class="mf-segmented" role="group" aria-label="Panel technology">
+      <button type="button" class="mf-seg-btn" data-panel="all" aria-pressed="true">
+        All
+      </button>
+      <button type="button" class="mf-seg-btn" data-panel="LCD" aria-pressed="false">
+        LCD
+      </button>
+      <button type="button" class="mf-seg-btn" data-panel="OLED" aria-pressed="false">
+        OLED
+      </button>
+    </div>
+
+    <div id="mf-view-group" class="mf-segmented" role="group" aria-label="Table display mode">
+      <button type="button" class="mf-seg-btn" data-view="table" aria-pressed="true">
+        Table
+      </button>
+      <button type="button" class="mf-seg-btn" data-view="cards" aria-pressed="false">
+        Cards
+      </button>
+    </div>
+  </div>
+
+  <div class="mf-row mf-row--controls">
+    <label class="sr-only" for="mf-subtype">Panel subtype</label>
+    <select id="mf-subtype" class="mf-select" aria-label="Panel subtype">
+      <option value="">Subtype</option>
+      <option value="IPS">IPS</option>
+      <option value="VA">VA</option>
+      <option value="MiniLED">MiniLED</option>
+      <option value="QD-OLED">QD-OLED</option>
+      <option value="WOLED">WOLED</option>
+    </select>
+
+    <label class="sr-only" for="mf-size">Screen size</label>
+    <select id="mf-size" class="mf-select" aria-label="Screen size">
+      <option value="">Size</option>
+    </select>
+
+    <label class="sr-only" for="mf-res">Resolution</label>
+    <select id="mf-res" class="mf-select" aria-label="Resolution">
+      <option value="">Resolution</option>
+    </select>
+
+    <label class="sr-only" for="mf-hz">Minimum refresh rate</label>
+    <select id="mf-hz" class="mf-select" aria-label="Minimum refresh rate">
+      <option value="0">Any Hz</option>
+      <option value="144">144+ Hz</option>
+      <option value="180">180+ Hz</option>
+      <option value="240">240+ Hz</option>
+      <option value="360">360+ Hz</option>
+      <option value="480">480+ Hz</option>
+    </select>
+
+    <label class="mf-toggle">
+      <input id="mf-reviewed" type="checkbox" />
+      <span>Reviewed</span>
+    </label>
+
+    <label class="mf-toggle">
+      <input id="mf-normal" type="checkbox" />
+      <span>Normal priority</span>
+    </label>
+  </div>
+
+  <div class="mf-status-row">
+    <span id="mf-status" aria-live="polite">Loading monitors…</span>
+    <button id="mf-reset" class="mf-reset" type="button" hidden>
+      Reset filters
+    </button>
+  </div>
+</section>
+
+<div id="mf-empty" class="mf-empty" hidden>
+  <p>No monitors match the current filters.</p>
+  <button id="mf-empty-reset" class="mf-reset" type="button">
+    Reset filters
+  </button>
+</div>
+
+<script>
+  import "../scripts/monitor-filter";
+</script>

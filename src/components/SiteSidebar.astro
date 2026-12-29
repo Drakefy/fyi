@@ -1,0 +1,102 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-only
+import { DISCORD, GITHUB_REPO } from "../config";
+
+interface CategoryItem {
+  name: string;
+  slug: string;
+  count: number;
+}
+
+interface Props {
+  categories: CategoryItem[];
+  totalPosts: number;
+  activeSlug?: string;
+  variant: "mobile" | "desktop";
+}
+
+const { categories, totalPosts, activeSlug, variant } = Astro.props;
+---
+
+{
+  variant === "mobile" ? (
+    <div class="toc-inline-wrap">
+      <div class="toc-inline-inner">
+        <nav class="sidebar-inline-cats" aria-label="Categories">
+          <div class="pill-list">
+            <a
+              class:list={["pill", { "pill--active": activeSlug === "home" }]}
+              href="/"
+            >
+              All <span>({totalPosts})</span>
+            </a>
+            {categories.map((cat) => (
+              <a
+                class:list={["pill", { "pill--active": activeSlug === cat.slug }]}
+                href={`/categories/${cat.slug}/`}
+              >
+                {cat.name} <span>({cat.count})</span>
+              </a>
+            ))}
+          </div>
+        </nav>
+      </div>
+    </div>
+  ) : (
+    <div class="toc-desktop-rail">
+      <aside class="toc-desktop sidebar-rail" aria-label="Site sidebar">
+        <div class="sidebar-section">
+          <p class="toc-heading">
+            <a
+              href="/categories/"
+              class:list={[{ "toc-heading-active": activeSlug === "categories" }]}
+            >
+              Categories
+            </a>
+          </p>
+          <nav aria-label="Categories">
+            <ul class="toc-list">
+              <li class="toc-item">
+                <a
+                  href="/"
+                  class:list={[{ "toc-active": activeSlug === "home" }]}
+                >
+                  All articles ({totalPosts})
+                </a>
+              </li>
+              {categories.map((cat) => (
+                <li class="toc-item">
+                  <a
+                    href={`/categories/${cat.slug}/`}
+                    class:list={[{ "toc-active": activeSlug === cat.slug }]}
+                  >
+                    {cat.name} ({cat.count})
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
+        <div class="sidebar-section">
+          <p class="toc-heading">Links</p>
+          <ul class="toc-list">
+            <li class="toc-item">
+              <a href={DISCORD.url} target="_blank" rel="noopener noreferrer">
+                Discord ({DISCORD.handle})
+              </a>
+            </li>
+            <li class="toc-item">
+              <a href={GITHUB_REPO} target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+            </li>
+            <li class="toc-item">
+              <a href="/feed.xml">RSS Feed</a>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  )
+}

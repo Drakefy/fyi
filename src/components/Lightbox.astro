@@ -1,0 +1,69 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-only
+---
+
+<dialog id="lightbox" class="lightbox" aria-label="Image preview">
+  <div class="lightbox-inner">
+    <button
+      type="button"
+      class="lightbox-close"
+      id="lightbox-close"
+      aria-label="Close image preview"
+    >
+      &times;
+    </button>
+    <img id="lightbox-img" class="lightbox-img" alt="" />
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById("lightbox") as HTMLDialogElement | null;
+  const lbImg = document.getElementById("lightbox-img") as HTMLImageElement | null;
+  const lbCaption = document.getElementById("lightbox-caption");
+  const lbClose = document.getElementById("lightbox-close");
+
+  if (dialog && lbImg && lbCaption && lbClose) {
+    let lastTrigger: HTMLElement | null = null;
+
+    const openImage = (img: HTMLImageElement) => {
+      lastTrigger = img;
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt || "";
+      lbCaption.textContent = img.alt || "";
+      lbCaption.style.display = img.alt ? "block" : "none";
+      dialog.showModal();
+    };
+
+    document.querySelectorAll<HTMLImageElement>(".prose img").forEach((img) => {
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute(
+        "aria-label",
+        img.alt ? `Enlarge image: ${img.alt}` : "Enlarge image"
+      );
+
+      img.addEventListener("click", () => openImage(img));
+      img.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openImage(img);
+        }
+      });
+    });
+
+    const close = () => {
+      dialog.close();
+    };
+
+    lbClose.addEventListener("click", close);
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) close();
+    });
+    dialog.addEventListener("close", () => {
+      lbImg.removeAttribute("src");
+      lbImg.alt = "";
+      lastTrigger?.focus();
+    });
+  }
+</script>

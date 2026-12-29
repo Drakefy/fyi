@@ -1,9 +1,20 @@
-## Assets License Notice
+## Copyright & Code License
 
-The images and other media files in the `/assets/images/` directory are **not licensed under the MIT license**.
+Copyright (C) 2024 - present Drakefy.
 
-Unless otherwise noted, all image assets are subject to their original licenses. Original creators are all attributed under posts in which they are used.
+Unless otherwise noted below, site source code in this repository is licensed under GNU AGPLv3 (`AGPL-3.0-only`). See [`LICENSE`](./LICENSE).
 
 ## Posts License Notice
 
-The posts under `/all_collections/_posts/` directory are **not licensed under the MIT license**. They are instead under **CC BY 4.0**.
+The posts under `/src/content/posts/` are **not licensed under GNU AGPLv3 (`AGPL-3.0-only`)**. They are licensed under **Creative Commons Attribution 4.0 International (`CC-BY-4.0`)**: https://creativecommons.org/licenses/by/4.0/.
+
+## Assets & Third-Party Notice
+
+The images and other media files in `/src/assets/images/` and `/public/assets/images/` are **not licensed under GNU AGPLv3 (`AGPL-3.0-only`)**.
+
+Unless otherwise noted, all image assets in those directories remain subject to their original licenses, and original creators are attributed in the posts where they are used.
+
+Built site bundles include third-party fonts and math stylesheets installed via npm:
+- `@fontsource-variable/inter` and `@fontsource-variable/jetbrains-mono` (SIL Open Font License 1.1)
+- `katex` stylesheets (MIT License) and fonts (SIL Open Font License 1.1)
+
